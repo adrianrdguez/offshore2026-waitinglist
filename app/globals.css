@@ -58,6 +58,30 @@ body {
   color: var(--black);
 }
 
+/* Issue banner — full-bleed editorial strip at the top */
+.issue-banner {
+  background: var(--ocean-dark);
+  color: var(--cream);
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+}
+.issue-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.issue-banner-star { color: var(--sand); font-size: 11px; }
+.issue-banner-sep  { color: rgba(255, 255, 255, 0.35); }
+
 .content {
   position: relative;
   width: 100%;
@@ -101,6 +125,9 @@ body {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
@@ -108,13 +135,11 @@ body {
   color: var(--gray3);
   text-transform: uppercase;
   white-space: nowrap;
-  text-align: right;
 }
-.eyebrow-dot {
-  display: inline-block;
-  margin: 0 6px;
+.eyebrow-star {
   color: var(--ocean);
-  transform: translateY(-1px);
+  font-size: 11px;
+  line-height: 1;
 }
 
 .hairline {
@@ -172,25 +197,155 @@ body {
   font-weight: 400;
 }
 
-/* Form plate */
-.form-plate {
+/* Join column — editorial subscription block (no fill, anchored by a navy rule) */
+.join-column {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 520px;
+  gap: 18px;
+  padding: 4px 0 0 22px;
+  border-left: 2px solid var(--ocean-dark);
+  max-width: 480px;
 }
 
-.form-plate-label {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+/* Subtle dot grid backdrop — only visible behind the column on desktop */
+.join-column::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 22px;
+  right: -12px;
+  background-image: radial-gradient(rgba(26, 74, 107, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: 0 0;
+  z-index: -1;
+  opacity: 0.55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+/* Stamp — small navy ticket header, replaces the heavy filled card */
+.join-stamp {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ocean-dark);
+  color: #FFFFFF;
+  padding: 7px 11px 6px;
+  border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.join-stamp-no    { color: var(--sand); }
+.join-stamp-label { color: #FFFFFF; }
+.join-stamp-bar {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.32);
+  display: inline-block;
+}
+
+/* Pitch — the one sentence that earns the email */
+.join-pitch {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  color: var(--black);
+  max-width: 28ch;
+}
+.join-pitch strong {
+  font-weight: 700;
+  color: var(--ocean-dark);
+}
+
+/* Form overrides inside the join column — sits on cream, hairline only */
+.join-column .form { gap: 8px; }
+.join-column .field-row {
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+.join-column .field-row:focus-within {
+  border-color: var(--ocean-dark);
+  box-shadow: 0 0 0 3px rgba(26, 74, 107, 0.14);
+}
+.join-column .form.error .field-row {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(226, 75, 74, 0.16);
+}
+.join-column .cta {
+  background: var(--ocean-dark);
+  color: #FFFFFF;
+  border-radius: 4px;
+}
+.join-column .cta:hover:not(:disabled),
+.join-column .cta:active:not(:disabled) {
+  background: #133852;
+  color: #FFFFFF;
+}
+.join-column .cta-arrow { color: var(--sand); }
+.join-column .form-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gray3);
 }
-.form-plate-index { color: var(--ocean); font-weight: 600; }
+.join-column .form-meta .success-msg { color: var(--reef); }
+.join-column .form-meta .error-msg   { color: var(--danger); }
+
+/* Perks — typographic list, ★ marks echo the page's existing star motif */
+.join-perks {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.join-perks li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--black);
+  letter-spacing: -0.005em;
+}
+.join-perk-mark {
+  color: var(--ocean);
+  font-size: 10.5px;
+  flex: 0 0 auto;
+  transform: translateY(-1px);
+}
+
+/* Signoff — tiny editorial credit closing the column */
+.join-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray3);
+}
+.join-sign-dot { color: var(--ocean); }
 
 /* Form */
 .form {
@@ -277,26 +432,39 @@ body {
 .pillars {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
-  border-top: 1px solid var(--line);
-  margin-top: 24px;
+  gap: 14px;
+  margin-top: 32px;
 }
 
 .pillar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 14px;
+  padding: 22px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
 }
 
-.pillar-index {
+.pillar-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.18em;
-  color: var(--ocean);
-  text-transform: uppercase;
   font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #FFFFFF;
+  background: var(--ocean);
+  padding: 4px 10px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.pillar-tag sup {
+  font-size: 7.5px;
+  margin: 0 2px 0 1px;
+  vertical-align: super;
+  font-weight: 500;
 }
 
 .pillar-title {
@@ -399,10 +567,13 @@ body {
 
   .pillars {
     grid-template-columns: 1fr 1fr;
-    column-gap: 48px;
+    gap: 18px;
   }
-  .pillar { padding: 28px 0; }
+  .pillar { padding: 26px 24px; }
   .pillar-title { font-size: 22px; }
+
+  .join-column { gap: 20px; padding-left: 26px; }
+  .join-pitch { max-width: 26ch; }
 
   .trust {
     display: flex;
@@ -442,11 +613,19 @@ body {
   .hero { gap: 28px; max-width: none; }
   .headline { font-size: clamp(56px, 6.4vw, 84px); line-height: 0.98; }
 
-  .form-plate { align-self: center; max-width: 480px; width: 100%; }
+  .join-column {
+    align-self: center;
+    width: 100%;
+    max-width: 480px;
+    padding: 8px 0 0 30px;
+    gap: 22px;
+  }
+  .join-pitch { font-size: clamp(22px, 1.7vw, 26px); max-width: 26ch; }
+  .join-perks li { font-size: 14.5px; }
 
   .pillars {
     grid-template-columns: repeat(4, 1fr);
-    column-gap: 32px;
+    gap: 18px;
   }
 }
 

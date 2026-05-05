@@ -35,6 +35,23 @@ export function LandingCard() {
   return (
     <div className="landing-card">
       <LandingAnimations />
+
+      <div className="issue-banner" role="presentation">
+        <div className="issue-banner-inner">
+          <span className="issue-banner-star" aria-hidden="true">★</span>
+          <span>VOL. 01</span>
+          <span className="issue-banner-sep" aria-hidden="true">·</span>
+          <span>LAUNCH ISSUE</span>
+          <span className="issue-banner-sep" aria-hidden="true">·</span>
+          <span>THE SURFER’S APP</span>
+          <span className="issue-banner-sep" aria-hidden="true">·</span>
+          <span>EST. 2026</span>
+          <span className="issue-banner-sep" aria-hidden="true">·</span>
+          <span>WORLDWIDE</span>
+          <span className="issue-banner-star" aria-hidden="true">★</span>
+        </div>
+      </div>
+
       <div className="content">
         <header className="top">
           <div className="wordmark" aria-label="Offshore">
@@ -42,7 +59,9 @@ export function LandingCard() {
             <span className="wordmark-text">Offshore</span>
           </div>
           <div className="eyebrow">
-            A SURF APP <span className="eyebrow-dot">·</span> 2026
+            <span className="eyebrow-star" aria-hidden="true">★</span>
+            <span>THE SURFER’S APP</span>
+            <span className="eyebrow-star" aria-hidden="true">★</span>
           </div>
         </header>
 
@@ -54,7 +73,7 @@ export function LandingCard() {
               {HEADLINE_LINE_1.map((word, i) => (
                 <span className="headline-word" key={`l1-${i}`}>
                   {word}
-                  {i < HEADLINE_LINE_1.length - 1 ? ' ' : ''}
+                  {i < HEADLINE_LINE_1.length - 1 ? ' ' : ''}
                 </span>
               ))}
               <br />
@@ -66,7 +85,7 @@ export function LandingCard() {
                     key={`l2-${i}`}
                   >
                     {word}
-                    {i < HEADLINE_LINE_2.length - 1 ? ' ' : ''}
+                    {i < HEADLINE_LINE_2.length - 1 ? ' ' : ''}
                   </span>
                 );
               })}
@@ -77,19 +96,47 @@ export function LandingCard() {
             </p>
           </div>
 
-          <div className="form-plate">
-            <div className="form-plate-label">
-              <span className="form-plate-index">— 00</span>
-              <span className="form-plate-title">Join the waitlist</span>
+          <aside className="join-column" aria-label="Join the waitlist">
+            <div className="join-stamp">
+              <span className="join-stamp-no">№ 001</span>
+              <span className="join-stamp-bar" aria-hidden="true" />
+              <span className="join-stamp-label">WAITLIST</span>
             </div>
+
+            <p className="join-pitch">
+              The first <strong>500</strong> ride free for a year and shape what
+              ships next. Drop your line below.
+            </p>
+
             <WaitlistForm />
-          </div>
+
+            <ul className="join-perks" aria-label="Founder perks">
+              <li>
+                <span className="join-perk-mark" aria-hidden="true">★</span>
+                <span>Founding 500 — first year on us</span>
+              </li>
+              <li>
+                <span className="join-perk-mark" aria-hidden="true">★</span>
+                <span>Early TestFlight — Q3 ’26</span>
+              </li>
+              <li>
+                <span className="join-perk-mark" aria-hidden="true">★</span>
+                <span>Direct line into the build</span>
+              </li>
+            </ul>
+
+            <div className="join-sign">
+              <span>BUILT IN BALI</span>
+              <span className="join-sign-dot" aria-hidden="true">·</span>
+              <span>SHIPPED WORLDWIDE</span>
+            </div>
+          </aside>
         </main>
 
         <section className="pillars" aria-label="What makes Offshore different">
           {PILLARS.map((p) => (
             <article className="pillar" key={p.index}>
-              <span className="pillar-index">— {p.index}</span>
+              <span className="pillar-tag">N<sup>o</sup> {p.index}</span>
               <h2 className="pillar-title">{p.title}</h2>
               <p className="pillar-body">{p.body}</p>
             </article>

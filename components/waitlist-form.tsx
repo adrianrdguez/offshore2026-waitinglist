@@ -43,7 +43,7 @@ export function WaitlistForm() {
         ) : isSuccess ? (
           <span className="success-msg">Welcome. Check your inbox for a confirmation.</span>
         ) : (
-          <span>Founding 500 get a free year + early TestFlight access.</span>
+          <span>Unsubscribe anytime · No spam, ever</span>
         )}
       </div>
     </form>

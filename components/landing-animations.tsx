@@ -20,7 +20,7 @@ export function LandingAnimations() {
         delay: 0.05,
       });
 
-      gsap.from(['.subhead', '.form-plate'], {
+      gsap.from(['.subhead', '.join-column'], {
         y: 12,
         autoAlpha: 0,
         duration: 0.6,
@@ -28,6 +28,18 @@ export function LandingAnimations() {
         ease: 'power2.out',
         delay: 0.55,
       });
+
+      gsap.from(
+        ['.join-stamp', '.join-pitch', '.join-column .form', '.join-perks li', '.join-sign'],
+        {
+          y: 8,
+          autoAlpha: 0,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: 'power2.out',
+          delay: 0.75,
+        }
+      );
 
       gsap.from('.pillar', {
         y: 18,
