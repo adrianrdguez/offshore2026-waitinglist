@@ -1,14 +1,35 @@
-import { DawnMeshBackground } from './dawn-mesh-background';
 import { WaitlistForm } from './waitlist-form';
+
+const PILLARS = [
+  {
+    index: '01',
+    title: 'Level-matched everything',
+    body:
+      'Recommendations tuned to your level, your board, your stance. No more "great for all" — only what fits you.',
+  },
+  {
+    index: '02',
+    title: 'Sessions in surfer context',
+    body:
+      'Every paddle-out shows level, board, and stance badges. You read a session the way you read a lineup.',
+  },
+  {
+    index: '03',
+    title: 'After the surf',
+    body:
+      'The café for the post-session coffee, the lunch spot, the gear shop. Mapped to every spot, not an afterthought.',
+  },
+  {
+    index: '04',
+    title: 'Surfer gravity',
+    body:
+      'See who you follow surfed this spot this week. Real social signal — not algorithmic conditions.',
+  },
+];
 
 export function LandingCard() {
   return (
     <div className="landing-card">
-      <DawnMeshBackground />
-      <div className="vignette" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-      <div className="overlay" aria-hidden="true" />
-
       <div className="content">
         <header className="top">
           <div className="wordmark" aria-label="Offshore">
@@ -16,41 +37,43 @@ export function LandingCard() {
             <span className="wordmark-text">Offshore</span>
           </div>
           <div className="eyebrow">
-            A NEW SURF APP <span className="eyebrow-dot">·</span> 2026
+            A SURF APP <span className="eyebrow-dot">·</span> 2026
           </div>
         </header>
 
         <div className="hairline" aria-hidden="true" />
 
-        <aside className="margin-note" aria-hidden="true">
-          <span className="margin-note-line" />
-          <span className="margin-note-text">
-            N 33° 39′
-            <br />
-            W 118° 00′
-          </span>
-        </aside>
-
         <main className="stage">
           <div className="hero">
             <h1 className="headline">
-              Find your wave.
+              The forecast is solved.
               <br />
-              Find your <span className="crew">crew</span>.
+              The <span className="headline-em">lineup</span> isn’t.
             </h1>
             <p className="subhead">
-              The human layer around surfing — your level, your spots, your lineup.
+              Offshore is the human layer of surfing — your level, your crew,
+              your spots, your café after. Built for surfers, not for conditions.
             </p>
           </div>
 
           <div className="form-plate">
             <div className="form-plate-label">
-              <span className="form-plate-index">— 01</span>
+              <span className="form-plate-index">— 00</span>
               <span className="form-plate-title">Join the waitlist</span>
             </div>
             <WaitlistForm />
           </div>
         </main>
+
+        <section className="pillars" aria-label="What makes Offshore different">
+          {PILLARS.map((p) => (
+            <article className="pillar" key={p.index}>
+              <span className="pillar-index">— {p.index}</span>
+              <h2 className="pillar-title">{p.title}</h2>
+              <p className="pillar-body">{p.body}</p>
+            </article>
+          ))}
+        </section>
 
         <footer className="bottom">
           <div className="trust">
