@@ -1,4 +1,8 @@
+import { LandingAnimations } from './landing-animations';
 import { WaitlistForm } from './waitlist-form';
+
+const HEADLINE_LINE_1 = ['The', 'forecast', 'is', 'solved.'];
+const HEADLINE_LINE_2 = ['The', 'lineup', 'isn’t.'];
 
 const PILLARS = [
   {
@@ -30,6 +34,7 @@ const PILLARS = [
 export function LandingCard() {
   return (
     <div className="landing-card">
+      <LandingAnimations />
       <div className="content">
         <header className="top">
           <div className="wordmark" aria-label="Offshore">
@@ -46,9 +51,25 @@ export function LandingCard() {
         <main className="stage">
           <div className="hero">
             <h1 className="headline">
-              The forecast is solved.
+              {HEADLINE_LINE_1.map((word, i) => (
+                <span className="headline-word" key={`l1-${i}`}>
+                  {word}
+                  {i < HEADLINE_LINE_1.length - 1 ? ' ' : ''}
+                </span>
+              ))}
               <br />
-              The <span className="headline-em">lineup</span> isn’t.
+              {HEADLINE_LINE_2.map((word, i) => {
+                const isEm = word === 'lineup';
+                return (
+                  <span
+                    className={`headline-word${isEm ? ' headline-em' : ''}`}
+                    key={`l2-${i}`}
+                  >
+                    {word}
+                    {i < HEADLINE_LINE_2.length - 1 ? ' ' : ''}
+                  </span>
+                );
+              })}
             </h1>
             <p className="subhead">
               Offshore is the human layer of surfing — your level, your crew,

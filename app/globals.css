@@ -151,6 +151,12 @@ body {
   color: var(--black);
 }
 
+.headline-word {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
 .headline-em {
   color: var(--ocean);
 }
