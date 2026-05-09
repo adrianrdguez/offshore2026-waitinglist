@@ -58,6 +58,25 @@ export function LandingCard() {
             <span className="wordmark-dot" aria-hidden="true" />
             <span className="wordmark-text">Offshore</span>
           </div>
+          <span className="header-logo" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
+              <g transform="rotate(-48 50 14)">
+                <path d="M 50,14 C 60,30 60,74 50,86 C 40,74 40,30 50,14 Z" strokeWidth="3" />
+                <path d="M 50,20 C 56,32 56,70 50,80 C 44,70 44,32 50,20 Z" strokeWidth="1" />
+                <path d="M 50,14 L 50,86" strokeWidth="1" />
+              </g>
+              <g>
+                <path d="M 50,14 C 60,30 60,74 50,86 C 40,74 40,30 50,14 Z" strokeWidth="3" />
+                <path d="M 50,20 C 56,32 56,70 50,80 C 44,70 44,32 50,20 Z" strokeWidth="1" />
+                <path d="M 50,14 L 50,86" strokeWidth="1" />
+              </g>
+              <g transform="rotate(48 50 14)">
+                <path d="M 50,14 C 60,30 60,74 50,86 C 40,74 40,30 50,14 Z" strokeWidth="3" />
+                <path d="M 50,20 C 56,32 56,70 50,80 C 44,70 44,32 50,20 Z" strokeWidth="1" />
+                <path d="M 50,14 L 50,86" strokeWidth="1" />
+              </g>
+            </svg>
+          </span>
           <div className="eyebrow">
             <span className="eyebrow-star" aria-hidden="true">★</span>
             <span>THE SURFER’S APP</span>
